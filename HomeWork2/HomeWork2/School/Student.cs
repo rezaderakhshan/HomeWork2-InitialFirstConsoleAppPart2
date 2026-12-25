@@ -1,6 +1,6 @@
 ﻿
 
-namespace HomeWork2.Task1
+namespace HomeWork2.School
 {
     internal class Student
     {
