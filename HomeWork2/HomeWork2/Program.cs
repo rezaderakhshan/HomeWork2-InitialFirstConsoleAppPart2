@@ -1,6 +1,7 @@
 ﻿using HomeWork2.School;
 using HomeWork2.Banking;
 using HomeWork2.Statistic;
+using HomeWork2.AnalyzerArray;
 namespace HomeWork2
 {
     internal class Program
@@ -33,7 +34,7 @@ namespace HomeWork2
 
             Console.WriteLine("=============================================Home work 2.2 =============================================");
             BankAccount account = new BankAccount();
-            account.Deposite(20);
+            account.Deposite(400);
             account.Withdraw(250);
             account.ShowBalance();
 
@@ -51,6 +52,21 @@ namespace HomeWork2
 
             Console.WriteLine($"changed numbers:  {firstNumber}, {secondNumber}, {thirdNumber}");
 
+            Console.WriteLine("=============================================Home work 2.4 =============================================");
+            Console.WriteLine();
+            int arrayLength = GetValidNumber("How many elements should the array have?");
+            int[] array = new int[arrayLength];
+            for (int i = 0; i < arrayLength; i++)
+            {
+                int newNumberElement = GetValidNumber($"Enter element number {i + 1}: ");
+                array[i] = newNumberElement;
+            }
+           
+            int max = 0;
+            double average;
+            ArrayAnalyzer analyzer = new ArrayAnalyzer();
+           double avg =  analyzer.AnalyzeArray(ref max, out average, array);
+            Console.Write($"Max number in array is: {max} and average is: {average}");
 
             Console.ReadKey();
 
